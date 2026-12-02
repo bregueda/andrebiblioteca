@@ -1,4 +1,13 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #805365;
+  background: #fff8fb;
+}
 
 * {
   box-sizing: border-box;
@@ -6,5 +15,341 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  min-width: 320px;
+  background-color: #fff8fb;
+  background-image:
+    radial-gradient(#f4d6e2 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+.header {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 8%;
+  text-align: center;
+  color: #945d75;
+  background:
+    linear-gradient(135deg, #ffe8f0, #f9d3e2, #fff0f5);
+  border-bottom: 3px double #eab9cb;
+}
+
+.header::before,
+.header::after {
+  position: absolute;
+  color: #d98da9;
+  opacity: 0.55;
+  font-size: 75px;
+}
+
+.header::before {
+  content: '୨୧';
+  left: 8%;
+  top: 20px;
+  transform: rotate(-15deg);
+}
+
+.header::after {
+  content: '୨୧';
+  right: 8%;
+  bottom: 5px;
+  transform: rotate(15deg);
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 7vw, 78px);
+  font-weight: 400;
+  margin: 0;
+  color: #b66d8c;
+  text-shadow: 2px 3px 0 #fff;
+}
+
+.header p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #a7778d;
+  margin-top: 8px;
+}
+
+/* CONTEÚDO */
+
+.main-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 55px 25px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 500;
+  color: #a65f7e;
+  margin: 0 0 8px;
+}
+
+.section-heading h2::after {
+  content: '  ✿';
+  color: #d88eaa;
+  font-size: 22px;
+}
+
+.section-heading p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #bd91a3;
+}
+
+/* PESQUISA */
+
+.filter-bar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  border: 1px solid #edc4d4;
+  background: rgba(255, 255, 255, 0.9);
+  color: #98667b;
+  border-radius: 30px;
+  padding: 15px 20px;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(199, 133, 159, 0.08);
+  transition: 0.3s;
+}
+
+.filter-bar input {
+  flex: 1;
+}
+
+.filter-bar input::placeholder {
+  color: #c8a1b1;
+  font-style: italic;
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+  border-color: #d98eaa;
+  box-shadow: 0 0 0 4px #fce6ef;
+}
+
+/* QUANTIDADE */
+
+.book-count {
+  text-align: center;
+  color: #bd8da1;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+/* GRID */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 27px;
+}
+
+/* CARDS */
+
+.book-card {
+  position: relative;
+  background: #fffdfd;
+  border: 1px solid #f0d2de;
+  border-radius: 18px;
+  padding: 9px;
+  box-shadow: 0 5px 18px rgba(181, 112, 143, 0.09);
+  transition: 0.35s ease;
+}
+
+.book-card::before {
+  content: '♡';
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  z-index: 2;
+  color: #d98da9;
+  background: #fff7fa;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+}
+
+.book-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 15px 28px rgba(181, 112, 143, 0.16);
+  border-color: #e6a9c0;
+}
+
+.book-cover {
+  height: 245px;
+  background: #fcecf2;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.book-cover img {
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+  filter: drop-shadow(0 6px 7px rgba(90, 45, 65, 0.17));
+  transition: transform 0.4s;
+}
+
+.book-card:hover .book-cover img {
+  transform: scale(1.04);
+}
+
+.book-info {
+  padding: 17px 12px 12px;
+  text-align: center;
+}
+
+.book-genre {
+  display: inline-block;
+  background: #fbe6ee;
+  color: #b66d8c;
+  border: 1px solid #f2d1df;
+  border-radius: 30px;
+  padding: 5px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.book-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #89566d;
+  margin: 0 0 7px;
+}
+
+.book-author {
+  color: #bd91a3;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  margin: 0;
+}
+
+.book-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px dashed #edcbd8;
+  font-size: 11px;
+  color: #b88b9e;
+}
+
+.available,
+.unavailable {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.available {
+  background: #f0f5e9;
+  color: #82936c;
+}
+
+.unavailable {
+  background: #fce8ed;
+  color: #c66d83;
+}
+
+/* PESQUISA VAZIA */
+
+.empty-message {
+  text-align: center;
+  color: #b17d95;
+  padding: 45px 15px;
+  background: white;
+  border: 1px dashed #e8b9cb;
+  border-radius: 18px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+  .header {
+    padding: 48px 20px;
+  }
+
+  .header::before {
+    left: 3%;
+    font-size: 45px;
+  }
+
+  .header::after {
+    right: 3%;
+    font-size: 45px;
+  }
+
+  .main-content {
+    padding: 35px 16px;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .book-cover {
+    height: 190px;
+  }
+
+  .book-info {
+    padding: 13px 8px;
+  }
+
+  .book-info h3 {
+    font-size: 16px;
+  }
 }

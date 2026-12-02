@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { books, genres } from './data/books'
 import BookGrid from './components/BookGrid'
@@ -19,26 +20,19 @@ function App() {
   })
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-purple-700 text-white py-8 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-3xl font-bold">
-            📚 Biblioteca Digital
-          </h1>
-          <p className="mt-2 text-purple-100">
-            Explore livros, descubra histórias e encontre sua próxima leitura.
-          </p>
+    <div className="app">
+      <header className="header">
+        <div className="header-content">
+          <h1>♡ Biblioteca Digital</h1>
+          <p>Um cantinho especial para quem ama histórias.</p>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-10">
-        <h2 className="text-2xl font-bold text-gray-800 mb-2">
-          Nosso acervo
-        </h2>
-
-        <p className="text-gray-500 mb-6">
-          Encontre seu próximo livro favorito.
-        </p>
+      <main className="main-content">
+        <div className="section-heading">
+          <h2>Nosso acervo</h2>
+          <p>Encontre sua próxima história favorita.</p>
+        </div>
 
         <FilterBar
           search={search}
@@ -48,15 +42,15 @@ function App() {
           genres={genres}
         />
 
-        <p className="text-gray-500 mb-5">
-          {filteredBooks.length} livros encontrados
+        <p className="book-count">
+          {filteredBooks.length} livros encontrados ♡
         </p>
 
         {filteredBooks.length > 0 ? (
           <BookGrid books={filteredBooks} />
         ) : (
-          <p className="text-gray-500 text-center py-10">
-            Nenhum livro encontrado.
+          <p className="empty-message">
+            Nenhum livro encontrado. Tente outra pesquisa ♡
           </p>
         )}
       </main>
