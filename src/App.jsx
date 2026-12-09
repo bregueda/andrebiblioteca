@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { books, genres } from './data/books'
 import BookGrid from './components/BookGrid'
 import FilterBar from './components/FilterBar'
+import AvailabilityCheck from './components/AvailabilityCheck'
+import ReservationForm from './components/ReservationForm'
 
 function App() {
   const [search, setSearch] = useState('')
@@ -85,6 +87,10 @@ function App() {
             Nenhum livro encontrado. Tente outra pesquisa.
           </p>
         )}
+
+        <AvailabilityCheck emprestimos={emprestimos} />
+
+        <ReservationForm />
 
         <section className="loan-panel">
           <h2>Meus empréstimos</h2>
