@@ -7,6 +7,27 @@ import FilterBar from './components/FilterBar'
 function App() {
   const [search, setSearch] = useState('')
   const [genre, setGenre] = useState('Todos')
+  const [emprestimos, setEmprestimos] = useState([])
+  const [mensagem, setMensagem] = useState('')
+
+  // Escolher um livro
+  function escolherLivro(livro) {
+    if (!livro.available) return
+
+    if (emprestimos.some((item) => item.id === livro.id)) return
+
+    setEmprestimos((anteriores) => [...anteriores, livro])
+    setMensagem(`Você escolheu "${livro.title}" com sucesso!`)
+  }
+
+  // Devolver um livro
+  function devolverLivro(id) {
+    setEmprestimos((anteriores) =>
+      anteriores.filter((livro) => livro.id !== id)
+    )
+
+    setMensagem('Livro devolvido com sucesso!')
+  }
 
   const filteredBooks = books.filter((book) => {
     const matchesSearch =
@@ -21,14 +42,17 @@ function App() {
 
   return (
     <div className="app">
+
       <header className="header">
         <div className="header-content">
-          <h1>♡ Biblioteca Digital</h1>
+          <h1>Biblioteca Digital</h1>
           <p>Um cantinho especial para quem ama histórias.</p>
+          <p>Empréstimos: {emprestimos.length}</p>
         </div>
       </header>
 
       <main className="main-content">
+
         <div className="section-heading">
           <h2>Nosso acervo</h2>
           <p>Encontre sua próxima história favorita.</p>
@@ -43,16 +67,43 @@ function App() {
         />
 
         <p className="book-count">
-          {filteredBooks.length} livros encontrados ♡
+          {filteredBooks.length} livros encontrados
         </p>
 
+        {mensagem && (
+          <p className="success-message">{mensagem}</p>
+        )}
+
         {filteredBooks.length > 0 ? (
-          <BookGrid books={filteredBooks} />
+          <BookGrid
+            books={filteredBooks}
+            emprestimos={emprestimos}
+            escolherLivro={escolherLivro}
+          />
         ) : (
           <p className="empty-message">
-            Nenhum livro encontrado. Tente outra pesquisa ♡
+            Nenhum livro encontrado. Tente outra pesquisa.
           </p>
         )}
+
+        <section className="loan-panel">
+          <h2>Meus empréstimos</h2>
+
+          {emprestimos.length === 0 ? (
+            <p>Você ainda não escolheu nenhum livro.</p>
+          ) : (
+            emprestimos.map((livro) => (
+              <div className="loan-item" key={livro.id}>
+                <span>{livro.title}</span>
+
+                <button onClick={() => devolverLivro(livro.id)}>
+                  Devolver
+                </button>
+              </div>
+            ))
+          )}
+        </section>
+
       </main>
     </div>
   )

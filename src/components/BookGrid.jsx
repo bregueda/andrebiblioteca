@@ -1,12 +1,23 @@
 
 import BookCard from './BookCard'
 
-function BookGrid({ books }) {
+function BookGrid({ books, emprestimos, escolherLivro }) {
   return (
     <div className="book-grid">
-      {books.map((book) => (
-        <BookCard key={book.id} book={book} />
-      ))}
+      {books.map((book) => {
+        const emprestado = emprestimos.some(
+          (item) => item.id === book.id
+        )
+
+        return (
+          <BookCard
+            key={book.id}
+            book={book}
+            emprestado={emprestado}
+            onEscolher={escolherLivro}
+          />
+        )
+      })}
     </div>
   )
 }

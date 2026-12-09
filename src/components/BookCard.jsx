@@ -1,5 +1,5 @@
 
-function BookCard({ book }) {
+function BookCard({ book, emprestado, onEscolher }) {
   return (
     <article className="book-card">
       <div className="book-cover">
@@ -22,13 +22,27 @@ function BookCard({ book }) {
         <div className="book-footer">
           <span>{book.year}</span>
 
-          <span className={book.available ? 'available' : 'unavailable'}>
-            {book.available ? 'Disponível' : 'Indisponível'}
-          </span>
+          {emprestado ? (
+            <span className="unavailable">Emprestado</span>
+          ) : !book.available ? (
+            <span className="unavailable">Indisponível</span>
+          ) : (
+            <span className="available">Disponível</span>
+          )}
         </div>
+
+        {book.available && !emprestado && (
+          <button
+            className="choose-button"
+            onClick={() => onEscolher(book)}
+          >
+            Escolher livro
+          </button>
+        )}
       </div>
     </article>
   )
 }
 
 export default BookCard
+
