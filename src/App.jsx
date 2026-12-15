@@ -1,10 +1,11 @@
-
 import { useState } from 'react'
 import { books, genres } from './data/books'
 import BookGrid from './components/BookGrid'
 import FilterBar from './components/FilterBar'
 import AvailabilityCheck from './components/AvailabilityCheck'
 import ReservationForm from './components/ReservationForm'
+import ActivityPanel from './components/ActivityPanel'
+import { eventBus } from './eventBus'
 
 function App() {
   const [search, setSearch] = useState('')
@@ -20,15 +21,20 @@ function App() {
 
     setEmprestimos((anteriores) => [...anteriores, livro])
     setMensagem(`Você escolheu "${livro.title}" com sucesso!`)
+    eventBus.emit('emprestimo', { titulo: livro.title })
   }
 
   // Devolver um livro
   function devolverLivro(id) {
+    const devolvido = emprestimos.find((item) => item.id === id)
+
     setEmprestimos((anteriores) =>
       anteriores.filter((livro) => livro.id !== id)
     )
 
     setMensagem('Livro devolvido com sucesso!')
+
+    if (devolvido) eventBus.emit('devolucao', { titulo: devolvido.title })
   }
 
   const filteredBooks = books.filter((book) => {
@@ -109,6 +115,8 @@ function App() {
             ))
           )}
         </section>
+
+        <ActivityPanel />
 
       </main>
     </div>

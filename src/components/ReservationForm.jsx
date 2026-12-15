@@ -1,6 +1,6 @@
-
 import { useState } from 'react'
 import { books } from '../data/books'
+import { eventBus } from '../eventBus'
 
 function ReservationForm() {
   const [email, setEmail] = useState('')
@@ -33,6 +33,7 @@ function ReservationForm() {
 
     setReservations([...reservations, newReservation])
     setMessage(`Reserva solicitada para "${book.title}"!`)
+    eventBus.emit('reserva', { titulo: book.title, email })
     setEmail('')
     setSelectedBook('')
   }

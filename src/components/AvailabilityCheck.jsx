@@ -1,17 +1,39 @@
-
 import { useState } from 'react'
-import { books } from '../data/books'
+import { consultarDisponibilidade } from '../services/availability'
+import { eventBus } from '../eventBus'
 
 function AvailabilityCheck({ emprestimos }) {
   const [search, setSearch] = useState('')
   const [bookFound, setBookFound] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  function consultar() {
-    const result = books.find((book) =>
-      book.title.toLowerCase().includes(search.toLowerCase())
-    )
+  async function consultar() {
+    const busca = search.trim()
 
-    setBookFound(result || false)
+    setLoading(true)
+    setError('')
+    setBookFound(null)
+
+    eventBus.emit('consulta-iniciada', { busca })
+
+    console.log('1. Consulta iniciada (código síncrono)')
+    try {
+      const promessa = consultarDisponibilidade(busca)
+      console.log('2. Promise criada, a página continua livre')
+
+      const livro = await promessa
+
+      console.log('3. Promise resolvida, depois do setTimeout')
+
+      setBookFound(livro)
+      eventBus.emit('consulta-concluida', { titulo: livro.title })
+    } catch (erro) {
+      setError(erro.message)
+      eventBus.emit('consulta-falhou', { busca })
+    } finally {
+      setLoading(false)
+    }
   }
 
   function verificarStatus(book) {
@@ -37,14 +59,23 @@ function AvailabilityCheck({ emprestimos }) {
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <button onClick={consultar} disabled={!search.trim()}>
-          Consultar
+        <button
+          onClick={consultar}
+          disabled={!search.trim() || loading}
+        >
+          {loading ? 'Consultando...' : 'Consultar'}
         </button>
       </div>
 
-      {bookFound === false && (
-        <p className="availability-result">
-          Nenhum livro encontrado.
+      {loading && (
+        <p className="availability-result" role="status">
+          Consultando o acervo, aguarde um instante...
+        </p>
+      )}
+
+      {error && (
+        <p className="availability-result" role="alert">
+          {error}
         </p>
       )}
 

@@ -1,10 +1,16 @@
-
 @import "tailwindcss";
 
-/* CONFIGURAÇÃO GERAL */
-* {
-  box-sizing: border-box;
+/* CORES E BASE */
+:root {
+  --marrom: #512b24;
+  --marrom-texto: #49271f;
+  --creme: #f8f2df;
+  --claro: #f8f0dc;
+  --destaque: #8d5145;
+  --borda: #d8c9a9;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -13,58 +19,51 @@ body {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-button,
-input,
-select {
-  font: inherit;
-}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-button {
-  cursor: pointer;
-}
+.app { width: 100%; min-height: 100vh; padding: 35px 7%; }
+.main-content { max-width: 1200px; margin: auto; }
 
-/* PÁGINA */
-.app {
-  width: 100%;
-  min-height: 100vh;
-  padding: 35px 7%;
+/* FUNDO QUADRICULADO (cada bloco define --grade e, se quiser, --tam) */
+.header, .loan-panel, .section-heading,
+.availability-check, .reservation-form, .book-cover {
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: var(--tam, 28px) var(--tam, 28px);
 }
 
 /* CABEÇALHO */
 .header {
+  --grade: rgba(255, 255, 255, 0.08);
+  background-color: var(--marrom);
   min-height: 330px;
-  background-color: #512b24;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 55px;
   margin-bottom: 25px;
 }
-
 .header-content {
   width: 100%;
   max-width: 850px;
-  background: #f7f0d8;
+  background: var(--creme);
   padding: 55px 45px;
   border: 1px solid #d8cda9;
   box-shadow: 8px 8px 0 #321b17;
   text-align: center;
   transform: rotate(-1deg);
 }
-
 .header h1 {
   font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 0.95;
   text-transform: uppercase;
   letter-spacing: -3px;
   margin: 0;
-  color: #49271f;
+  color: var(--marrom-texto);
 }
-
 .header p {
   font-size: 15px;
   letter-spacing: 2px;
@@ -72,43 +71,51 @@ button {
   margin: 18px 0 0;
 }
 
-/* CONTEÚDO PRINCIPAL */
-.main-content {
-  max-width: 1200px;
-  margin: auto;
+/* BLOCOS DA PÁGINA */
+.section-heading { --grade: #e8dfc9; --tam: 35px; background-color: var(--creme); padding: 45px; margin-bottom: 25px; }
+.loan-panel { --grade: rgba(255, 255, 255, 0.07); --tam: 30px; background-color: var(--marrom); color: var(--claro); }
+.availability-check { --grade: #d1d19e; background-color: #e6e5b7; }
+.reservation-form { --grade: #e8dfc9; background-color: var(--creme); }
+.activity-panel { background: var(--creme); border-left: 4px solid var(--destaque); }
+
+.loan-panel, .availability-check, .reservation-form, .activity-panel {
+  padding: 35px;
+  margin: 25px 0;
 }
 
-/* TÍTULOS DAS SEÇÕES */
-.section-heading {
-  background: #f8f2df;
-  padding: 45px;
-  margin-bottom: 25px;
-  background-image:
-    linear-gradient(#e8dfc9 1px, transparent 1px),
-    linear-gradient(90deg, #e8dfc9 1px, transparent 1px);
-  background-size: 35px 35px;
-}
-
-.section-heading h2,
-.loan-panel h2,
-.availability-check h2,
-.reservation-form h2 {
+.section-heading h2, .loan-panel h2, .availability-check h2,
+.reservation-form h2, .activity-panel h2 {
   font-size: clamp(2rem, 4vw, 3.2rem);
   text-transform: uppercase;
   letter-spacing: -2px;
   margin: 0 0 12px;
 }
+.loan-panel h2 { color: var(--claro); }
+.loan-panel > p { color: #e7cfc0; }
 
-.section-heading p,
-.availability-check > p,
-.reservation-form > p {
+.section-heading p, .availability-check > p, .reservation-form > p {
   font-size: 15px;
   letter-spacing: 1px;
 }
 
+/* CAMPOS DE FORMULÁRIO */
+.filter-bar input, .filter-bar select, .availability-search input,
+.reservation-form input, .reservation-form select {
+  background: #fffdf3;
+  border: 1px solid #aa8c75;
+  padding: 14px 16px;
+  color: var(--marrom-texto);
+  outline: none;
+  min-width: 0;
+}
+input:focus, select:focus {
+  border-color: #8d4d46;
+  box-shadow: 0 0 0 2px #e9baba;
+}
+
 /* FILTROS */
 .filter-bar {
-  background: #f7f0dc;
+  background: var(--creme);
   padding: 25px;
   display: flex;
   flex-wrap: wrap;
@@ -116,38 +123,13 @@ button {
   margin-bottom: 20px;
   border: 1px solid #d6c9a7;
 }
+.filter-bar input { flex: 2; }
+.filter-bar select { flex: 1; }
 
-.filter-bar input,
-.filter-bar select,
-.availability-search input,
-.reservation-form input,
-.reservation-form select {
-  background: #fffdf3;
-  border: 1px solid #aa8c75;
-  padding: 14px 16px;
-  color: #49271f;
-  outline: none;
-  min-width: 0;
-}
-
-.filter-bar input {
-  flex: 2;
-}
-
-.filter-bar select {
-  flex: 1;
-}
-
-input:focus,
-select:focus {
-  border-color: #8d4d46;
-  box-shadow: 0 0 0 2px #e9baba;
-}
-
-/* CONTAGEM DE LIVROS */
+/* CONTAGEM E MENSAGENS */
 .book-count {
-  background: #512b24;
-  color: #f8f0d9;
+  background: var(--marrom);
+  color: var(--claro);
   padding: 13px 20px;
   display: inline-block;
   font-size: 13px;
@@ -155,105 +137,71 @@ select:focus {
   letter-spacing: 2px;
   margin: 5px 0 25px;
 }
-
-/* MENSAGENS */
-.success-message,
-.empty-message {
-  background: #f7f0dc;
+.success-message, .empty-message {
+  background: var(--creme);
   padding: 18px;
   border-left: 5px solid #a66c62;
   margin-bottom: 20px;
 }
 
-/* GRADE DE LIVROS */
+/* LIVROS */
 .book-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-bottom: 35px;
 }
-
-/* CARTÃO DO LIVRO */
 .book-card {
-  background: #f8f2df;
+  background: var(--creme);
   border: 1px solid #d4c6a4;
   padding: 14px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-
 .book-card:hover {
   transform: translateY(-5px);
   box-shadow: 6px 7px 0 #9c6b60;
 }
-
 .book-cover {
+  --grade: #d8cda9;
+  --tam: 20px;
+  background-color: #e8dfbd;
   height: 260px;
-  background: #e8dfbd;
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-bottom: 17px;
-  background-image:
-    linear-gradient(#d8cda9 1px, transparent 1px),
-    linear-gradient(90deg, #d8cda9 1px, transparent 1px);
-  background-size: 20px 20px;
 }
-
-.book-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.book-info {
-  padding: 8px;
-}
-
+.book-cover img { width: 100%; height: 100%; object-fit: contain; }
+.book-info { padding: 8px; }
 .book-genre {
   display: inline-block;
-  background: #512b24;
-  color: #f8f0dc;
+  background: var(--marrom);
+  color: var(--claro);
   padding: 6px 10px;
   font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-
-.book-info h3 {
-  font-size: 23px;
-  line-height: 1.1;
-  margin: 15px 0 8px;
-}
-.book-author {
-  color: #88675a;
-  font-style: italic;
-  font-size: 15px;
-}
+.book-info h3 { font-size: 23px; line-height: 1.1; margin: 15px 0 8px; }
+.book-author { color: #88675a; font-style: italic; font-size: 15px; }
 .book-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid #d8c9a9;
+  border-top: 1px solid var(--borda);
   padding-top: 13px;
   margin-top: 18px;
   font-size: 12px;
   text-transform: uppercase;
 }
-.available {
-  color: #54704c;
-  font-weight: bold;
-}
-.unavailable {
-  color: #a0443c;
-  font-weight: bold;
-}
+.available { color: #54704c; font-weight: bold; }
+.unavailable { color: #a0443c; font-weight: bold; }
+
 /* BOTÕES */
-.choose-button,
-.loan-item button,
-.availability-search button,
-.reservation-form button {
-  background: #512b24;
+.choose-button, .loan-item button,
+.availability-search button, .reservation-form button {
+  background: var(--marrom);
   color: #fff4df;
   border: none;
   padding: 13px 18px;
@@ -262,36 +210,16 @@ select:focus {
   font-size: 11px;
   transition: background 0.2s ease;
 }
-.choose-button {
-  width: 100%;
-  margin-top: 18px;
-}
-.choose-button:hover,
-.loan-item button:hover,
-.availability-search button:hover,
-.reservation-form button:hover {
+.choose-button { width: 100%; margin-top: 18px; }
+.choose-button:hover, .loan-item button:hover,
+.availability-search button:hover, .reservation-form button:hover {
   background: #965b50;
 }
-/* PAINEL DE EMPRÉSTIMOS */
-.loan-panel {
-  background: #512b24;
-  color: #f8f0dc;
-  padding: 40px;
-  margin: 30px 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
-  background-size: 30px 30px;
-}
-.loan-panel h2 {
-  color: #f8f0dc;
-}
-.loan-panel > p {
-  color: #e7cfc0;
-}
+
+/* EMPRÉSTIMOS */
 .loan-item {
-  background: #f8f0dc;
-  color: #49271f;
+  background: var(--claro);
+  color: var(--marrom-texto);
   padding: 17px;
   display: flex;
   justify-content: space-between;
@@ -299,78 +227,53 @@ select:focus {
   gap: 15px;
   margin-top: 12px;
 }
+
 /* CONSULTA DE DISPONIBILIDADE */
-.availability-check {
-  background: #e6e5b7;
-  padding: 35px;
-  margin: 25px 0;
-  background-image:
-    linear-gradient(#d1d19e 1px, transparent 1px),
-    linear-gradient(90deg, #d1d19e 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-.availability-search {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-.availability-search input {
-  flex: 1;
-}
+.availability-search { display: flex; gap: 10px; margin-top: 20px; }
+.availability-search input { flex: 1; }
 .availability-result {
-  background: #f8f2df;
+  background: var(--creme);
   padding: 20px;
   margin-top: 20px;
-  border-left: 4px solid #8d5145;
+  border-left: 4px solid var(--destaque);
 }
-/* FORMULÁRIO DE RESERVA */
-.reservation-form {
-  background: #f8f2df;
-  padding: 35px;
-  margin: 25px 0;
-  background-image:
-    linear-gradient(#e8dfc9 1px, transparent 1px),
-    linear-gradient(90deg, #e8dfc9 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-.reservation-form form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 22px;
-}
+
+/* RESERVA */
+.reservation-form form { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
 .reservation-form label {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: bold;
 }
-.reservation-form input,
-.reservation-form select {
-  width: 100%;
-}
-.reservation-message {
-  background: #e6e5b7;
-  padding: 15px;
-  margin-top: 18px;
-}
-.reservation-list {
-  margin-top: 25px;
-  border-top: 1px solid #d8c9a9;
-  padding-top: 15px;
-}
+.reservation-form input, .reservation-form select { width: 100%; }
+.reservation-message { background: #e6e5b7; padding: 15px; margin-top: 18px; }
+.reservation-list { margin-top: 25px; border-top: 1px solid var(--borda); padding-top: 15px; }
 .reservation-item {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
   padding: 12px;
-  border-bottom: 1px solid #d8c9a9;
+  border-bottom: 1px solid var(--borda);
 }
+
+/* ATIVIDADE RECENTE */
+.activity-panel ul { list-style: none; margin: 15px 0 0; padding: 0; }
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e8dfc9;
+}
+.activity-item time { color: var(--destaque); font-size: 0.85rem; white-space: nowrap; }
+
 /* RODAPÉ */
 .footer {
-  background: #512b24;
-  color: #f8f0dc;
+  background: var(--marrom);
+  color: var(--claro);
   text-align: center;
   padding: 30px;
   margin-top: 30px;
@@ -378,59 +281,26 @@ select:focus {
   text-transform: uppercase;
   font-size: 11px;
 }
+
 /* RESPONSIVIDADE */
 @media (max-width: 850px) {
-  .app {
-    padding: 20px 4%;
-  }
-  .book-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .header {
-    padding: 30px;
-  }
-  .header-content {
-    padding: 40px 20px;
-  }
+  .app { padding: 20px 4%; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .header { padding: 30px; }
+  .header-content { padding: 40px 20px; }
 }
+
 @media (max-width: 550px) {
-  .app {
-    padding: 12px;
-  }
-  .header {
-    min-height: 250px;
-    padding: 18px;
-  }
-  .header-content {
-    padding: 35px 15px;
-  }
-  .header h1 {
-    letter-spacing: -2px;
-  }
-  .section-heading,
-  .loan-panel,
-  .availability-check,
-  .reservation-form {
-    padding: 24px 18px;
-  }
-  .book-grid {
-    grid-template-columns: 1fr;
-  }
-  .book-cover {
-    height: 300px;
-  }
-  .filter-bar {
-    flex-direction: column;
-  }
-  .filter-bar input,
-  .filter-bar select {
-    width: 100%;
-  }
-  .availability-search {
-    flex-direction: column;
-  }
- .loan-item {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+  .app { padding: 12px; }
+  .header { min-height: 250px; padding: 18px; }
+  .header-content { padding: 35px 15px; }
+  .header h1 { letter-spacing: -2px; }
+  .section-heading, .loan-panel, .availability-check,
+  .reservation-form, .activity-panel { padding: 24px 18px; }
+  .book-grid { grid-template-columns: 1fr; }
+  .book-cover { height: 300px; }
+  .filter-bar, .availability-search { flex-direction: column; }
+  .filter-bar input, .filter-bar select { width: 100%; }
+  .loan-item { flex-direction: column; align-items: flex-start; }
+  .activity-item { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
