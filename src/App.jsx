@@ -5,7 +5,7 @@ import FilterBar from './components/FilterBar'
 import AvailabilityCheck from './components/AvailabilityCheck'
 import ReservationForm from './components/ReservationForm'
 import ActivityPanel from './components/ActivityPanel'
-import { eventBus } from './eventBus'
+import { eventBus } from './lib/eventBus'
 
 function App() {
   const [search, setSearch] = useState('')

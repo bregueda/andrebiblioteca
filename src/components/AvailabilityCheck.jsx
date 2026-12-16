@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { consultarDisponibilidade } from '../services/availability'
-import { eventBus } from '../eventBus'
+import { eventBus } from '../lib/eventBus'
 
 function AvailabilityCheck({ emprestimos }) {
   const [search, setSearch] = useState('')
