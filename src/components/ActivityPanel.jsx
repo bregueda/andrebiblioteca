@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { eventBus } from '../eventBus'
+import { eventBus } from '../lib/eventBus'
 
-const LIMITE = 8
+const LIMITE = 5
 
+// Como cada evento vira uma frase no painel
 const mensagens = {
   emprestimo: ({ titulo }) => `Empréstimo: "${titulo}"`,
   devolucao: ({ titulo }) => `Devolução: "${titulo}"`,
@@ -16,19 +17,21 @@ function ActivityPanel() {
   const [atividades, setAtividades] = useState([])
 
   useEffect(() => {
-
+    // Observer: o painel se inscreve em cada evento do barramento
     const cancelar = Object.keys(mensagens).map((evento) =>
-      eventBus.on(evento, (dados) => {
+      eventBus.subscribe(evento, (dados) => {
         const nova = {
           id: `${Date.now()}-${Math.random()}`,
           texto: mensagens[evento](dados),
           hora: new Date().toLocaleTimeString('pt-BR'),
         }
 
+        // Atualização imutável: nova atividade primeiro, só as últimas LIMITE
         setAtividades((anteriores) => [nova, ...anteriores].slice(0, LIMITE))
       })
     )
 
+    // Cleanup: ao desmontar (ou no StrictMode), cancela todas as inscrições
     return () => cancelar.forEach((cancela) => cancela())
   }, [])
 

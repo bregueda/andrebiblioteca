@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { books } from '../data/books'
-import { eventBus } from '../eventBus'
+import { eventBus } from '../lib/eventBus'
 
 function ReservationForm() {
   const [email, setEmail] = useState('')
