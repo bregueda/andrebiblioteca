@@ -1,124 +1,77 @@
 import { useState } from 'react'
 import { books, genres } from './data/books'
-import BookGrid from './components/BookGrid'
+import Header from './components/Header'
+import Destaques from './components/Destaques'
 import FilterBar from './components/FilterBar'
-import AvailabilityCheck from './components/AvailabilityCheck'
+import BookGrid from './components/BookGrid'
+import LoanPanel from './components/LoanPanel'
 import ReservationForm from './components/ReservationForm'
 import ActivityPanel from './components/ActivityPanel'
+import Footer from './components/Footer'
 import { eventBus } from './lib/eventBus'
 
 function App() {
-  const [search, setSearch] = useState('')
-  const [genre, setGenre] = useState('Todos')
+  // Estado elevado: o que mais de um componente usa vive aqui
+  const [generoAtivo, setGeneroAtivo] = useState('Todos')
   const [emprestimos, setEmprestimos] = useState([])
-  const [mensagem, setMensagem] = useState('')
+  const [escuro, setEscuro] = useState(false)
 
-  // Escolher um livro
-  function escolherLivro(livro) {
+  function filtrarGenero(genero) {
+    setGeneroAtivo(genero)
+    eventBus.emit('filtro', { genero })
+  }
+
+  function emprestar(livro) {
     if (!livro.available) return
-
     if (emprestimos.some((item) => item.id === livro.id)) return
-
+    // Atualização imutável e funcional: nunca push
     setEmprestimos((anteriores) => [...anteriores, livro])
-    setMensagem(`Você escolheu "${livro.title}" com sucesso!`)
     eventBus.emit('emprestimo', { titulo: livro.title })
   }
 
-  // Devolver um livro
-  function devolverLivro(id) {
+  function devolver(id) {
     const devolvido = emprestimos.find((item) => item.id === id)
-
-    setEmprestimos((anteriores) =>
-      anteriores.filter((livro) => livro.id !== id)
-    )
-
-    setMensagem('Livro devolvido com sucesso!')
-
+    setEmprestimos((anteriores) => anteriores.filter((l) => l.id !== id))
     if (devolvido) eventBus.emit('devolucao', { titulo: devolvido.title })
   }
 
-  const filteredBooks = books.filter((book) => {
-    const matchesSearch =
-      book.title.toLowerCase().includes(search.toLowerCase()) ||
-      book.author.toLowerCase().includes(search.toLowerCase())
-
-    const matchesGenre =
-      genre === 'Todos' || book.genre === genre
-
-    return matchesSearch && matchesGenre
-  })
+  // Derivado do estado, sem estado extra
+  const livrosVisiveis =
+    generoAtivo === 'Todos' ? books : books.filter((l) => l.genre === generoAtivo)
 
   return (
-    <div className="app">
-
-      <header className="header">
-        <div className="header-content">
-          <h1>Biblioteca Digital</h1>
-          <p>Um cantinho especial para quem ama histórias.</p>
-          <p>Empréstimos: {emprestimos.length}</p>
-        </div>
-      </header>
-
-      <main className="main-content">
-
-        <div className="section-heading">
-          <h2>Nosso acervo</h2>
-          <p>Encontre sua próxima história favorita.</p>
-        </div>
-
-        <FilterBar
-          search={search}
-          setSearch={setSearch}
-          genre={genre}
-          setGenre={setGenre}
-          genres={genres}
+    // A classe dark fica no ancestral, então dark: vale para todos os filhos
+    <div className={escuro ? 'dark' : ''}>
+      <div className="min-h-screen space-y-4 bg-background p-3 text-foreground sm:space-y-6 sm:p-6">
+        <Header
+          total={emprestimos.length}
+          escuro={escuro}
+          alternarTema={() => setEscuro((atual) => !atual)}
         />
 
-        <p className="book-count">
-          {filteredBooks.length} livros encontrados
-        </p>
+        <Destaques />
 
-        {mensagem && (
-          <p className="success-message">{mensagem}</p>
-        )}
-
-        {filteredBooks.length > 0 ? (
-          <BookGrid
-            books={filteredBooks}
-            emprestimos={emprestimos}
-            escolherLivro={escolherLivro}
+        <section className="grade-oliva mx-auto max-w-6xl space-y-6 p-5 text-marrom sm:p-10">
+          <h2 className="text-4xl uppercase leading-none sm:text-6xl">Nosso acervo</h2>
+          <FilterBar
+            genres={['Todos', ...genres]}
+            generoAtivo={generoAtivo}
+            onFiltrar={filtrarGenero}
           />
-        ) : (
-          <p className="empty-message">
-            Nenhum livro encontrado. Tente outra pesquisa.
+          <p className="text-[11px] uppercase tracking-[0.2em]">
+            {livrosVisiveis.length} livros encontrados
           </p>
-        )}
+          <BookGrid books={livrosVisiveis} emprestimos={emprestimos} onEmprestar={emprestar} />
+        </section>
 
-        <AvailabilityCheck emprestimos={emprestimos} />
-
-        <ReservationForm />
-
-        <section className="loan-panel">
-          <h2>Meus empréstimos</h2>
-
-          {emprestimos.length === 0 ? (
-            <p>Você ainda não escolheu nenhum livro.</p>
-          ) : (
-            emprestimos.map((livro) => (
-              <div className="loan-item" key={livro.id}>
-                <span>{livro.title}</span>
-
-                <button onClick={() => devolverLivro(livro.id)}>
-                  Devolver
-                </button>
-              </div>
-            ))
-          )}
+        <section className="grade-marrom mx-auto grid max-w-6xl gap-8 p-5 sm:p-10 lg:grid-cols-2">
+          <LoanPanel emprestimos={emprestimos} onDevolver={devolver} />
+          <ReservationForm />
         </section>
 
         <ActivityPanel />
-
-      </main>
+        <Footer />
+      </div>
     </div>
   )
 }

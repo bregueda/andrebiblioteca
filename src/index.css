@@ -1,432 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Alike&family=DM+Serif+Display&family=Dancing+Script:wght@600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
-/* CORES E BASE */
 :root {
-  --marrom: #512b24;
-  --marrom-texto: #49271f;
-  --creme: #f8f2df;
-  --claro: #f8f0dc;
-  --destaque: #8d5145;
-  --borda: #d8c9a9;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #e8b9b8;
+  --foreground: #49251e;
+  --card: #fbf6e6;
+  --card-foreground: #49251e;
+  --popover: #fbf6e6;
+  --popover-foreground: #49251e;
+  --primary: #54271f;
+  --primary-foreground: #fff8e9;
+  --secondary: #e8dcc0;
+  --secondary-foreground: #49251e;
+  --muted: #ece2cc;
+  --muted-foreground: #7a5a4c;
+  --accent: #ddd9a3;
+  --accent-foreground: #49251e;
+  --destructive: #b3372e;
+  --border: #d8c9a9;
+  --input: #cdb995;
+  --ring: #a66c62;
+  --radius: 0.4rem;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #e9baba;
-  color: #42251f;
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.app { width: 100%; min-height: 100vh; padding: 35px 7%; }
-.main-content { max-width: 1200px; margin: auto; }
-
-/* FUNDO QUADRICULADO (cada bloco define --grade e, se quiser, --tam) */
-.header, .loan-panel, .section-heading,
-.availability-check, .reservation-form, .book-cover {
-  background-image:
-    linear-gradient(var(--grade) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
-  background-size: var(--tam, 28px) var(--tam, 28px);
-}
-
-/* CABEÇALHO */
-.header {
-  --grade: rgba(255, 255, 255, 0.08);
-  background-color: var(--marrom);
-  min-height: 330px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 55px;
-  margin-bottom: 25px;
-}
-.header-content {
-  width: 100%;
-  max-width: 850px;
-  background: var(--creme);
-  padding: 55px 45px;
-  border: 1px solid #d8cda9;
-  box-shadow: 8px 8px 0 #321b17;
-  text-align: center;
-  transform: rotate(-1deg);
-}
-.header h1 {
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: -3px;
-  margin: 0;
-  color: var(--marrom-texto);
-}
-.header p {
-  font-size: 15px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 18px 0 0;
-}
-
-/* BLOCOS DA PÁGINA */
-.section-heading { --grade: #e8dfc9; --tam: 35px; background-color: var(--creme); padding: 45px; margin-bottom: 25px; }
-.loan-panel { --grade: rgba(255, 255, 255, 0.07); --tam: 30px; background-color: var(--marrom); color: var(--claro); }
-.availability-check { --grade: #d1d19e; background-color: #e6e5b7; }
-.reservation-form { --grade: #e8dfc9; background-color: var(--creme); }
-.activity-panel { background: var(--creme); border-left: 4px solid var(--destaque); }
-
-.loan-panel, .availability-check, .reservation-form, .activity-panel {
-  padding: 35px;
-  margin: 25px 0;
-}
-
-.section-heading h2, .loan-panel h2, .availability-check h2,
-.reservation-form h2, .activity-panel h2 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  text-transform: uppercase;
-  letter-spacing: -2px;
-  margin: 0 0 12px;
-}
-.loan-panel h2 { color: var(--claro); }
-.loan-panel > p { color: #e7cfc0; }
-
-.section-heading p, .availability-check > p, .reservation-form > p {
-  font-size: 15px;
-  letter-spacing: 1px;
-}
-
-/* CAMPOS DE FORMULÁRIO */
-.filter-bar input, .filter-bar select, .availability-search input,
-.reservation-form input, .reservation-form select {
-  background: #fffdf3;
-  border: 1px solid #aa8c75;
-  padding: 14px 16px;
-  color: var(--marrom-texto);
-  outline: none;
-  min-width: 0;
-}
-input:focus, select:focus {
-  border-color: #8d4d46;
-  box-shadow: 0 0 0 2px #e9baba;
-}
-
-/* FILTROS */
-.filter-bar {
-  background: var(--creme);
-  padding: 25px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 20px;
-  border: 1px solid #d6c9a7;
-}
-.filter-bar input { flex: 2; }
-.filter-bar select { flex: 1; }
-
-/* CONTAGEM E MENSAGENS */
-.book-count {
-  background: var(--marrom);
-  color: var(--claro);
-  padding: 13px 20px;
-  display: inline-block;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin: 5px 0 25px;
-}
-.success-message, .empty-message {
-  background: var(--creme);
-  padding: 18px;
-  border-left: 5px solid #a66c62;
-  margin-bottom: 20px;
-}
-
-/* LIVROS */
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-bottom: 35px;
-}
-.book-card {
-  background: var(--creme);
-  border: 1px solid #d4c6a4;
-  padding: 14px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.book-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 6px 7px 0 #9c6b60;
-}
-.book-cover {
-  --grade: #d8cda9;
-  --tam: 20px;
-  background-color: #e8dfbd;
-  height: 260px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 17px;
-}
-.book-cover img { width: 100%; height: 100%; object-fit: contain; }
-.book-info { padding: 8px; }
-.book-genre {
-  display: inline-block;
-  background: var(--marrom);
-  color: var(--claro);
-  padding: 6px 10px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.book-info h3 { font-size: 23px; line-height: 1.1; margin: 15px 0 8px; }
-.book-author { color: #88675a; font-style: italic; font-size: 15px; }
-.book-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--borda);
-  padding-top: 13px;
-  margin-top: 18px;
-  font-size: 12px;
-  text-transform: uppercase;
-}
-.available { color: #54704c; font-weight: bold; }
-.unavailable { color: #a0443c; font-weight: bold; }
-
-/* BOTÕES */
-.choose-button, .loan-item button,
-.availability-search button, .reservation-form button {
-  background: var(--marrom);
-  color: #fff4df;
-  border: none;
-  padding: 13px 18px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 11px;
-  transition: background 0.2s ease;
-}
-.choose-button { width: 100%; margin-top: 18px; }
-.choose-button:hover, .loan-item button:hover,
-.availability-search button:hover, .reservation-form button:hover {
-  background: #965b50;
-}
-
-/* EMPRÉSTIMOS */
-.loan-item {
-  background: var(--claro);
-  color: var(--marrom-texto);
-  padding: 17px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-top: 12px;
-}
-
-/* CONSULTA DE DISPONIBILIDADE */
-.availability-search { display: flex; gap: 10px; margin-top: 20px; }
-.availability-search input { flex: 1; }
-.availability-result {
-  background: var(--creme);
-  padding: 20px;
-  margin-top: 20px;
-  border-left: 4px solid var(--destaque);
-}
-
-/* RESERVA */
-.reservation-form form { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
-.reservation-form label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: bold;
-}
-.reservation-form input, .reservation-form select { width: 100%; }
-.reservation-message { background: #e6e5b7; padding: 15px; margin-top: 18px; }
-.reservation-list { margin-top: 25px; border-top: 1px solid var(--borda); padding-top: 15px; }
-.reservation-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px;
-  border-bottom: 1px solid var(--borda);
-}
-
-/* ATIVIDADE RECENTE */
-.activity-panel ul { list-style: none; margin: 15px 0 0; padding: 0; }
-.activity-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e8dfc9;
-}
-.activity-item time { color: var(--destaque); font-size: 0.85rem; white-space: nowrap; }
-
-/* RODAPÉ */
-.footer {
-  background: var(--marrom);
-  color: var(--claro);
-  text-align: center;
-  padding: 30px;
-  margin-top: 30px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: 11px;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 850px) {
-  .app { padding: 20px 4%; }
-  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .header { padding: 30px; }
-  .header-content { padding: 40px 20px; }
-}
-
-@media (max-width: 550px) {
-  .app { padding: 12px; }
-  .header { min-height: 250px; padding: 18px; }
-  .header-content { padding: 35px 15px; }
-  .header h1 { letter-spacing: -2px; }
-  .section-heading, .loan-panel, .availability-check,
-  .reservation-form, .activity-panel { padding: 24px 18px; }
-  .book-grid { grid-template-columns: 1fr; }
-  .book-cover { height: 300px; }
-  .filter-bar, .availability-search { flex-direction: column; }
-  .filter-bar input, .filter-bar select { width: 100%; }
-  .loan-item { flex-direction: column; align-items: flex-start; }
-  .activity-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+.dark {
+  --background: #1c1412;
+  --foreground: #f3e7d3;
+  --card: #2a1e1a;
+  --card-foreground: #f3e7d3;
+  --popover: #2a1e1a;
+  --popover-foreground: #f3e7d3;
+  --primary: #d9a77a;
+  --primary-foreground: #2a1710;
+  --secondary: #3a2b25;
+  --secondary-foreground: #f3e7d3;
+  --muted: #33261f;
+  --muted-foreground: #bfa592;
+  --accent: #3f2e26;
+  --accent-foreground: #f3e7d3;
+  --destructive: #e5645a;
+  --border: #4a372f;
+  --input: #4a372f;
+  --ring: #d9a77a;
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
+  --font-sans: 'Alike', serif;
+  --font-heading: 'DM Serif Display', serif;
+  --font-script: 'Dancing Script', cursive;
+
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  /* Sua identidade: bg-marrom, bg-creme, bg-rosa, bg-oliva, bg-post-it */
+  --color-marrom: #54271f;
+  --color-creme: #fbf6e6;
+  --color-rosa: #e8b9b8;
+  --color-oliva: #ddd9a3;
+  --color-post-it: #f3eab8;
+  --color-ocre: #b8913a;
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Só decoração (papel quadriculado, fita, código de barras). O layout é Tailwind. */
+@utility grade-marrom {
+  background-color: #54271f;
+  background-image:
+    linear-gradient(#ffffff1f 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff1f 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@utility grade-creme {
+  background-color: #fbf6e6;
+  background-image:
+    linear-gradient(#dfe3dc 1px, transparent 1px),
+    linear-gradient(90deg, #dfe3dc 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+@utility grade-oliva {
+  background-color: #ddd9a3;
+  background-image:
+    linear-gradient(#c8c488 1px, transparent 1px),
+    linear-gradient(90deg, #c8c488 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+@utility fita {
+  background-color: #54271f;
+  background-image: radial-gradient(#e9d9b0 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+@utility codigo-barras {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #54271f 0 2px, transparent 2px 4px,
+    #54271f 4px 5px, transparent 5px 8px,
+    #54271f 8px 11px, transparent 11px 13px
+  );
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
   }
-  html {
-    @apply font-sans;
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+  button {
+    @apply cursor-pointer;
   }
 }

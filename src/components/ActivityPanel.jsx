@@ -8,6 +8,7 @@ const mensagens = {
   emprestimo: ({ titulo }) => `Empréstimo: "${titulo}"`,
   devolucao: ({ titulo }) => `Devolução: "${titulo}"`,
   reserva: ({ titulo, email }) => `Reserva de "${titulo}" para ${email}`,
+  filtro: ({ genero }) => `Filtro aplicado: ${genero}`,
   'consulta-iniciada': ({ busca }) => `Consulta iniciada: "${busca}"`,
   'consulta-concluida': ({ titulo }) => `Consulta concluída: "${titulo}"`,
   'consulta-falhou': ({ busca }) => `Nenhum resultado para "${busca}"`,
@@ -25,28 +26,27 @@ function ActivityPanel() {
           texto: mensagens[evento](dados),
           hora: new Date().toLocaleTimeString('pt-BR'),
         }
-
-        // Atualização imutável: nova atividade primeiro, só as últimas LIMITE
+        // Atualização imutável: nova primeiro, só as últimas LIMITE
         setAtividades((anteriores) => [nova, ...anteriores].slice(0, LIMITE))
       })
     )
-
-    // Cleanup: ao desmontar (ou no StrictMode), cancela todas as inscrições
+    // Cleanup: cancela todas as inscrições ao desmontar
     return () => cancelar.forEach((cancela) => cancela())
   }, [])
 
   return (
-    <section className="activity-panel">
-      <h2>Atividade recente</h2>
-
+    <section className="mx-auto max-w-6xl bg-card p-5 text-card-foreground sm:p-10">
+      <h2 className="text-4xl uppercase leading-none sm:text-5xl">Atividade recente</h2>
       {atividades.length === 0 ? (
-        <p>Nenhuma atividade ainda. Empreste, reserve ou consulte um livro.</p>
+        <p className="mt-4 font-script text-2xl">
+          Nenhuma atividade ainda. Empreste, reserve ou consulte um livro.
+        </p>
       ) : (
-        <ul>
+        <ul className="mt-4">
           {atividades.map((atividade) => (
-            <li className="activity-item" key={atividade.id}>
+            <li key={atividade.id} className="flex flex-col justify-between gap-1 border-b py-2 sm:flex-row">
               <span>{atividade.texto}</span>
-              <time>{atividade.hora}</time>
+              <time className="text-sm text-muted-foreground">{atividade.hora}</time>
             </li>
           ))}
         </ul>
